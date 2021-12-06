@@ -106,7 +106,7 @@ type sudog struct {
 elem := t.elem
 ```
 
-__「elem」是__runtime\.\_type__类型，由chan「type」获取
+`elem`是`runtime._type`类型，由`chan「type」`获取
 
 ```go
 mem, overflow := math.MulUintptr(elem.size, uintptr(size))
@@ -115,7 +115,7 @@ if overflow || mem > maxAlloc-hchanSize || size < 0 {
 }
 ```
 
-__「mem」__是__「ring buffer」__需要的大小，计算__elem.size * size__
+`「mem」`是`「ring buffer」`需要的大小，计算`elem.size * size`
 
 ```go
 var c *hchan
@@ -137,11 +137,11 @@ default:
 }
 ```
 
-__「mem == 0」__说明无`buffer`，直接分配`chan`的内存空间
+`mem == 0`说明无`buffer`，直接分配`chan`的内存空间
 
-__「elem.ptrdata == 0」__说明__「type」__是非指针且不包含指针的类型，分配`chan`和`buffer`连续内存空间
+`elem.ptrdata == 0`说明`type`是非指针且不包含指针的类型，分配`chan`和`buffer`连续内存空间
 
-__「default」__分别分配`chan`和`buffer`的内存空间
+`default`分别分配`chan`和`buffer`的内存空间
 
 ### chansend
 
